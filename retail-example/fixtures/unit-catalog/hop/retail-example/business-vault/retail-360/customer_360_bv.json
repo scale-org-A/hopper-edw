@@ -1,0 +1,166 @@
+{
+  "namespace": "hop/retail-example/business-vault/retail-360",
+  "name": "customer_360_bv",
+  "type": "BV_TABLE",
+  "description": "Functional customer 360 view merged from four satellites",
+  "physicalTable": {
+    "databaseMetaName": "Vault",
+    "schemaName": null,
+    "tableName": "customer_360_bv",
+    "fields": [
+      {
+        "name": "customer_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "63",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_segment",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_loyalty_tier",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_demo_score",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "4",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_email",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_phone",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_address",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_city",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_postal_code",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "10",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_newsletter",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "1",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_channel",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "10",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "cust_language",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "5",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_record_source",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "100",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_load_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "x_from_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "x_to_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      }
+    ]
+  },
+  "tags": [
+    "BV SCD2",
+    "retail-360"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "qualityRules": [],
+  "dvSource": null
+}

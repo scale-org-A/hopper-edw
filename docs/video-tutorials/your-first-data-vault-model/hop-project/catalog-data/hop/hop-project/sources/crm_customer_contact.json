@@ -1,0 +1,88 @@
+{
+  "namespace": "hop/hop-project/sources",
+  "name": "crm_customer_contact",
+  "type": "DV_SOURCE",
+  "description": null,
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "New Data Vault Model",
+    "modelFilename": null,
+    "modelElementName": "crm_customer_contact",
+    "hopProject": "New Data Vault Model",
+    "createdAt": null,
+    "updatedAt": 1783524662772,
+    "lastDiscoveredAt": 1783524662772,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "CRM",
+    "schemaName": "public",
+    "tableName": "customer_contact"
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "DV Source",
+    "CHANGES_ONLY"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "dvSource": {
+    "sourceType": "DATABASE",
+    "sourceIndicator": "crm_customer_contact",
+    "sourceIndicatorField": null,
+    "group": null,
+    "deliveryType": "CHANGES_ONLY",
+    "fields": [
+      {
+        "name": "customer_id",
+        "description": "",
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "email",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "phone",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "load_date",
+        "description": "",
+        "sourceDataType": "Timestamp",
+        "length": "6",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "record_source",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "30",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      }
+    ],
+    "csvFormat": null
+  }
+}

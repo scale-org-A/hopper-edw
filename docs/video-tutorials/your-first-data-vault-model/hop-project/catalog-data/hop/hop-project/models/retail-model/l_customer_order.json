@@ -1,0 +1,86 @@
+{
+  "namespace": "hop/hop-project/models/retail-model",
+  "name": "l_customer_order",
+  "type": "DV_LINK",
+  "description": "",
+  "origin": {
+    "modelType": "DATA_VAULT_MODEL",
+    "modelName": "retail-model",
+    "modelFilename": "/home/matt/git/mattcasters/hop-data-vault/docs/video-tutorials/your-first-data-vault-model/hop-project/retail-model.hdv",
+    "modelElementName": "l_customer_order",
+    "hopProject": "hop-project",
+    "createdAt": 1783529152035,
+    "updatedAt": 1783547693419,
+    "lastDiscoveredAt": null,
+    "updatedBy": null,
+    "lastWorkflow": "retail-model",
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "Vault",
+    "schemaName": null,
+    "tableName": "l_customer_order",
+    "fields": [
+      {
+        "name": "customer_order_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "32",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "customer_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "32",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "order_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "32",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_record_source",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "100",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_load_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "DV LINK",
+    "retail-model"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {
+    "recordSourceField": {
+      "type": "STRING",
+      "value": "x_record_source"
+    }
+  },
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

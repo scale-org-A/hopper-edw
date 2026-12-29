@@ -1,0 +1,11 @@
+= Dimensional model AI advisor
+:toc: macro
+:toclevels: 3
+
+toc::[]
+
+Related guide: link:../ai-advisory.md[ai-advisory.md].
+
+Opens the Hop **AI Assistant** workbench bound to the open `.hdm` model: grains, SCD policies, junk/range dimensions, and generated loads.
+
+Requires an **AI Provider** in Hop metadata and AI enabled under **Configuration → Plugins → AI Assistant**. Review proposed edits before applying. See link:../ai-advisory.md[AI advisory].

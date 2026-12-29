@@ -1,0 +1,105 @@
+{
+  "namespace": "hop/hop-project/operations",
+  "name": "load_pipeline_metric",
+  "type": "PHYSICAL_TABLE",
+  "description": "Per-pipeline metrics for one load run",
+  "origin": null,
+  "physicalTable": {
+    "databaseMetaName": "OPS",
+    "schemaName": "dv_ops",
+    "tableName": "load_pipeline_metric",
+    "fields": [
+      {
+        "name": "run_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "pipeline_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "element_type",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "element_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "source_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "source_rows_read",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "target_rows_read",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "target_rows_inserted",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "errors",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "operations",
+    "load-metrics"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

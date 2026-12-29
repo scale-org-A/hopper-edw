@@ -1,0 +1,142 @@
+{
+  "namespace": "hop/hop-project/operations",
+  "name": "workflow_load_overview_model",
+  "type": "PHYSICAL_TABLE",
+  "description": "Per-model summary rows for one workflow load overview",
+  "origin": null,
+  "physicalTable": {
+    "databaseMetaName": "OPS",
+    "schemaName": "dv_ops",
+    "tableName": "workflow_load_overview_model",
+    "fields": [
+      {
+        "name": "overview_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "sequence_no",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "load_run_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "model_type",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "16",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "model_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "pipeline_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "source_rows_read",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "target_rows_read",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "target_rows_inserted",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "errors",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "duration_ms",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "insight_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "success",
+        "description": null,
+        "sourceDataType": "Boolean",
+        "length": "",
+        "precision": "",
+        "hopType": 4,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "operations",
+    "load-metrics",
+    "workflow-overview"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

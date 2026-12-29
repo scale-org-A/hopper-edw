@@ -1,0 +1,151 @@
+{
+  "namespace": "hop/hop-project/operations",
+  "name": "workflow_load_overview",
+  "type": "PHYSICAL_TABLE",
+  "description": "Workflow-level load overview for one vault update execution",
+  "origin": null,
+  "physicalTable": {
+    "databaseMetaName": "OPS",
+    "schemaName": "dv_ops",
+    "tableName": "workflow_load_overview",
+    "fields": [
+      {
+        "name": "overview_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "workflow_execution_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "root_workflow_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "metrics_workflow_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "started_at",
+        "description": null,
+        "sourceDataType": "Date",
+        "length": "",
+        "precision": "",
+        "hopType": 3,
+        "inputOptions": null
+      },
+      {
+        "name": "finished_at",
+        "description": null,
+        "sourceDataType": "Date",
+        "length": "",
+        "precision": "",
+        "hopType": 3,
+        "inputOptions": null
+      },
+      {
+        "name": "duration_ms",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "model_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "pipeline_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "insight_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "total_source_rows_read",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "total_target_rows_inserted",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "total_errors",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "success",
+        "description": null,
+        "sourceDataType": "Boolean",
+        "length": "",
+        "precision": "",
+        "hopType": 4,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "operations",
+    "load-metrics",
+    "workflow-overview"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

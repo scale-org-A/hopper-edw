@@ -1,0 +1,117 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "CRM-customer-iceberg",
+  "type": "DV_SOURCE",
+  "description": "Customer Iceberg source for iceberg-basic integration tests",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "vault1-iceberg",
+    "modelFilename": "/integration-tests/tests//iceberg-basic/vault1-iceberg.hdv",
+    "modelElementName": "CRM-customer-iceberg",
+    "hopProject": "iceberg-basic",
+    "createdAt": 1782200000000,
+    "updatedAt": 1782200000000,
+    "lastDiscoveredAt": 1782402679134,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": null,
+  "physicalFile": null,
+  "physicalIcebergTable": {
+    "catalogUri": "${ICEBERG_CATALOG_URI}",
+    "warehouse": "${ICEBERG_WAREHOUSE}",
+    "namespace": "${ICEBERG_NAMESPACE}",
+    "tableName": "${ICEBERG_TABLE}",
+    "snapshotId": "",
+    "branch": "",
+    "s3Endpoint": "${S3_ENDPOINT}",
+    "s3AccessKey": "${S3_ACCESS_KEY}",
+    "s3SecretKey": "${S3_SECRET_KEY}"
+  },
+  "tags": [
+    "DV Source",
+    "FULL_SNAPSHOT",
+    "ICEBERG"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {
+    "physicalSchemaId": {
+      "type": "STRING",
+      "value": "0"
+    }
+  },
+  "dvSource": {
+    "sourceType": "ICEBERG",
+    "sourceIndicator": "",
+    "sourceIndicatorField": "record_source",
+    "group": null,
+    "deliveryType": "FULL_SNAPSHOT",
+    "fields": [
+      {
+        "name": "customer_id",
+        "description": "",
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "name",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "email",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "address",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "city",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "load_date",
+        "description": "",
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "record_source",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      }
+    ],
+    "csvFormat": null
+  }
+}

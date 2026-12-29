@@ -1,0 +1,62 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "CRM-burger-ext",
+  "type": "DV_SOURCE",
+  "description": "EXT-style two-part identity feed for composite hub business key integration test",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "composite-hub-bk",
+    "modelFilename": "/integration-tests/tests/composite-hub-bk/composite-hub-bk.hdv",
+    "modelElementName": "CRM-burger-ext",
+    "hopProject": "composite-hub-bk",
+    "createdAt": null,
+    "updatedAt": null,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "CRM",
+    "schemaName": "",
+    "tableName": "burger_ext"
+  },
+  "tags": [
+    "DV Source",
+    "FULL_SNAPSHOT"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "dvSource": {
+    "sourceType": "DATABASE",
+    "sourceIndicator": "CRM",
+    "sourceIndicatorField": "",
+    "group": "",
+    "deliveryType": "FULL_SNAPSHOT",
+    "fields": [
+      {
+        "name": "num_seq_bkcc_bk",
+        "description": "Business key part 1 (code)",
+        "sourceDataType": "String",
+        "length": "10",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "num_seq_bk",
+        "description": "Business key part 2 (sequence)",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "status",
+        "description": "Descriptive status attribute",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2
+      }
+    ]
+  }
+}

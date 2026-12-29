@@ -1,0 +1,95 @@
+{
+  "namespace": "hop/hop-project/models/retail-model",
+  "name": "s_customer_demo",
+  "type": "DV_SATELLITE",
+  "description": "",
+  "origin": {
+    "modelType": "DATA_VAULT_MODEL",
+    "modelName": "retail-model",
+    "modelFilename": "/home/matt/git/mattcasters/hop-data-vault/docs/video-tutorials/your-first-data-vault-model/hop-project/retail-model.hdv",
+    "modelElementName": "s_customer_demo",
+    "hopProject": "hop-project",
+    "createdAt": 1783529152035,
+    "updatedAt": 1783547693419,
+    "lastDiscoveredAt": null,
+    "updatedBy": null,
+    "lastWorkflow": "retail-model",
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "Vault",
+    "schemaName": null,
+    "tableName": "s_customer_demo",
+    "fields": [
+      {
+        "name": "customer_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "32",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "segment",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "loyalty_tier",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "demo_score",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "4",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "x_record_source",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "100",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_load_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "DV SATELLITE",
+    "retail-model"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {
+    "recordSourceField": {
+      "type": "STRING",
+      "value": "x_record_source"
+    }
+  },
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

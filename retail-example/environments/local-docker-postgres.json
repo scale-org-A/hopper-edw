@@ -1,0 +1,74 @@
+{
+  "variables" : [
+    {
+      "name" : "DB_HOST",
+      "value" : "localhost",
+      "description" : "Local Docker PostgreSQL (host network from run-hop.sh)"
+    },
+    {
+      "name" : "DB_PORT",
+      "value" : "54320",
+      "description" : "PostgreSQL port (non-default to avoid collision with host PostgreSQL on 5432)"
+    },
+    {
+      "name" : "DB_USER",
+      "value" : "test",
+      "description" : "PostgreSQL username"
+    },
+    {
+      "name" : "DB_PASSWORD",
+      "value" : "test",
+      "description" : "PostgreSQL password"
+    },
+    {
+      "name" : "DB_SOURCE_NAME",
+      "value" : "test_source",
+      "description" : "PostgreSQL database for CRM source landing tables"
+    },
+    {
+      "name" : "DB_TARGET_NAME",
+      "value" : "test_edw",
+      "description" : "PostgreSQL database for Data Vault / Business Vault / dimensional targets"
+    },
+    {
+      "name" : "DB_OPS_NAME",
+      "value" : "test_ops",
+      "description" : "PostgreSQL database for execution metrics / load-run operations tables"
+    },
+    {
+      "name" : "DB_OPS_ANALYTICS_NAME",
+      "value" : "test_ops_analytics",
+      "description" : "PostgreSQL database for operational analytics Data Vault, Business Vault, and dimensional tables"
+    },
+    {
+      "name" : "OUTPUT_COPIES",
+      "value" : "2",
+      "description" : "Number of data load threads"
+    },
+    {
+      "name" : "MARQUEZ_API",
+      "value" : "http://localhost:5001/api/v1/lineage",
+      "description" : "Export data lineage HTTP POST URL (one RunEvent per request)"
+    },
+    {
+      "name" : "MARQUEZ_BASE_URL",
+      "value" : "http://localhost:5001",
+      "description" : "Marquez host root for Hop Lineage View backends (no /api/v1/lineage)"
+    },
+    {
+      "name" : "MARQUEZ_NAMESPACE_DATASET",
+      "value" : "retail-dataset",
+      "description" : "The namespace to use in Marquez"
+    },
+    {
+      "name" : "MARQUEZ_NAMESPACE_JOB",
+      "value" : "retail-job",
+      "description" : "The namespace to use in Marquez"
+    },
+    {
+      "name" : "EXECUTIONS_FOLDER",
+      "value" : "/tmp/executions",
+      "description" : "Where to send/find the executions"
+    }
+  ]
+}

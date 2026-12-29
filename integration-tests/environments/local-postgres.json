@@ -1,0 +1,36 @@
+{
+  "variables": [
+    {
+      "name": "DB_HOST",
+      "value": "localhost",
+      "description": "PostgreSQL server"
+    },
+    {
+      "name": "DB_PORT",
+      "value": "5432",
+      "description": "PostgreSQL port"
+    },
+    {
+      "name": "DB_USER",
+      "value": "matt",
+      "description": "PostgreSQL username"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "value": "abcd",
+      "description": "PostgreSQL password"
+    },
+    {
+      "name": "DB_NAME",
+      "value": "test",
+      "description": "PostgreSQL database name"
+    },
+    {
+      "name": "OUTPUT_COPIES",
+      "value": "2",
+      "description": "Parallel db insert threads"
+    }
+  ]
+}
+  ]
+}

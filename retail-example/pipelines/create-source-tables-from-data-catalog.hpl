@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright 2026 i-Bridge bv
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<pipeline>
+  <info>
+    <capture_transform_performance>Y</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_status>-1</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>CATALOG_NAMESPACE</name>
+        <description>Working-tree FILE catalog namespace of retail E2E sources</description>
+        <default_value>hop/retail-example/sources</default_value>
+      </parameter>
+    </parameters>
+    <name>create-source-tables-from-data-catalog</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/07/01 00:00:00.000</created_date>
+    <modified_date>2026/10/21 15:05:55.251</modified_date>
+    <created_hop_version/>
+    <modified_hop_version>2.20.0-SNAPSHOT</modified_hop_version>
+  </info>
+  <transform>
+    <type>RecordDefinitionInput</type>
+    <name>Record Definition Input</name>
+    <catalog_connection>local-catalog</catalog_connection>
+    <select_from_input>N</select_from_input>
+    <namespace_field/>
+    <name_field/>
+    <namespace_value>${CATALOG_NAMESPACE}</namespace_value>
+    <name_value/>
+    <output_fields_metadata>Y</output_fields_metadata>
+    <fail_if_no_definitions>Y</fail_if_no_definitions>
+    <output_namespace_field>namespace</output_namespace_field>
+    <output_name_field>name</output_name_field>
+    <output_type_field>type</output_type_field>
+    <output_description_field>description</output_description_field>
+    <output_model_type_field>origin_model_type</output_model_type_field>
+    <output_model_name_field>origin_model_name</output_model_name_field>
+    <output_model_filename_field>origin_model_filename</output_model_filename_field>
+    <output_model_element_field>origin_model_element</output_model_element_field>
+    <output_hop_project_field>origin_hop_project</output_hop_project_field>
+    <output_created_at_field>origin_created_at</output_created_at_field>
+    <output_updated_at_field>origin_updated_at</output_updated_at_field>
+    <output_updated_by_field>origin_updated_by</output_updated_by_field>
+    <output_last_workflow_field>origin_last_workflow</output_last_workflow_field>
+    <output_last_pipeline_field>origin_last_pipeline</output_last_pipeline_field>
+    <output_physical_database_field>physical_database</output_physical_database_field>
+    <output_physical_schema_field>physical_schema</output_physical_schema_field>
+    <output_physical_table_field>physical_table</output_physical_table_field>
+    <output_dv_source_type_field>dv_source_type</output_dv_source_type_field>
+    <output_dv_source_indicator_field>dv_source_indicator</output_dv_source_indicator_field>
+    <output_dv_source_indicator_field_field>dv_source_indicator_field</output_dv_source_indicator_field_field>
+    <output_dv_source_group_field>dv_source_group</output_dv_source_group_field>
+    <output_dv_delivery_type_field>dv_source_delivery_type</output_dv_delivery_type_field>
+    <output_field_name_field>field_name</output_field_name_field>
+    <output_field_type_field>field_type</output_field_type_field>
+    <output_field_length_field>field_length</output_field_length_field>
+    <output_field_precision_field>field_precision</output_field_precision_field>
+    <output_field_primary_key_position_field>field_primary_key_position</output_field_primary_key_position_field>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>dv_source_type = DATABASE</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>name</leftvalue>
+        <function>STARTS WITH</function>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>E2E</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+          <mask/>
+        </value>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>dv_source_type</leftvalue>
+            <function>=</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>DATABASE</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+              <mask/>
+            </value>
+            <conditions/>
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>304</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>namespace, name, db, schema, table, dv_source_type</name>
+    <fields>
+      <field>
+        <name>namespace</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>name</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>physical_database</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>physical_schema</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>physical_table</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>dv_source_type</name>
+        <rename/>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>608</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>physical_table &lt;&gt; hop_executions</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>physical_table</leftvalue>
+        <function>&lt;&gt;</function>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>hop_executions</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+          <mask/>
+        </value>
+        <conditions/>
+      </condition>
+    </compare>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>752</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>RecordDefinitionDdl</type>
+    <name>Record Definition DDL</name>
+    <catalog_connection>local-catalog</catalog_connection>
+    <select_from_input>Y</select_from_input>
+    <namespace_field>namespace</namespace_field>
+    <name_field>name</name_field>
+    <namespace_value/>
+    <name_value/>
+    <override_connection/>
+    <override_schema/>
+    <override_table/>
+    <execute_ddl>Y</execute_ddl>
+    <drop_table_if_exists>Y</drop_table_if_exists>
+    <skip_if_table_exists>N</skip_if_table_exists>
+    <append_semicolon>Y</append_semicolon>
+    <fail_if_no_fields>Y</fail_if_no_fields>
+    <output_ddl_field>ddl</output_ddl_field>
+    <output_status_field>ddl_status</output_status_field>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <order>
+    <hop>
+      <from>Record Definition Input</from>
+      <to>dv_source_type = DATABASE</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>dv_source_type = DATABASE</from>
+      <to>namespace, name, db, schema, table, dv_source_type</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>namespace, name, db, schema, table, dv_source_type</from>
+      <to>physical_table &lt;&gt; hop_executions</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>physical_table &lt;&gt; hop_executions</from>
+      <to>Record Definition DDL</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads/>
+  <attributes/>
+  <transform_error_handling/>
+</pipeline>

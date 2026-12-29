@@ -1,0 +1,123 @@
+{
+  "namespace": "hop/hop-project/operations",
+  "name": "load_run",
+  "type": "PHYSICAL_TABLE",
+  "description": "Load run summary for generated DV/BV/DM update orchestrations",
+  "origin": null,
+  "physicalTable": {
+    "databaseMetaName": "OPS",
+    "schemaName": "dv_ops",
+    "tableName": "load_run",
+    "fields": [
+      {
+        "name": "run_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "started_at",
+        "description": null,
+        "sourceDataType": "Date",
+        "length": "",
+        "precision": "",
+        "hopType": 3,
+        "inputOptions": null
+      },
+      {
+        "name": "finished_at",
+        "description": null,
+        "sourceDataType": "Date",
+        "length": "",
+        "precision": "",
+        "hopType": 3,
+        "inputOptions": null
+      },
+      {
+        "name": "model_type",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "16",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "model_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "workflow_name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "workflow_execution_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "log_channel_id",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "64",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "pipeline_run_configuration",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "255",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "success",
+        "description": null,
+        "sourceDataType": "Boolean",
+        "length": "",
+        "precision": "",
+        "hopType": 4,
+        "inputOptions": null
+      },
+      {
+        "name": "error_count",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "",
+        "precision": "",
+        "hopType": 5,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "operations",
+    "load-metrics"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

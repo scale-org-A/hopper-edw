@@ -1,0 +1,113 @@
+{
+  "namespace": "hop/hop-project/models/retail-model",
+  "name": "s_order",
+  "type": "DV_SATELLITE",
+  "description": "",
+  "origin": {
+    "modelType": "DATA_VAULT_MODEL",
+    "modelName": "retail-model",
+    "modelFilename": "/home/matt/git/mattcasters/hop-data-vault/docs/video-tutorials/your-first-data-vault-model/hop-project/retail-model.hdv",
+    "modelElementName": "s_order",
+    "hopProject": "hop-project",
+    "createdAt": 1783529152035,
+    "updatedAt": 1783547693419,
+    "lastDiscoveredAt": null,
+    "updatedBy": null,
+    "lastWorkflow": "retail-model",
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "Vault",
+    "schemaName": null,
+    "tableName": "s_order",
+    "fields": [
+      {
+        "name": "order_hk",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "32",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "order_date",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "6",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "shipping_date",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "6",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "delivery_date",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "6",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      },
+      {
+        "name": "order_status",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "total_amount",
+        "description": null,
+        "sourceDataType": "Number",
+        "length": "12",
+        "precision": "2",
+        "hopType": 1,
+        "inputOptions": null
+      },
+      {
+        "name": "x_record_source",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "100",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "x_load_ts",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": null
+      }
+    ]
+  },
+  "physicalFile": null,
+  "physicalIcebergTable": null,
+  "tags": [
+    "DV SATELLITE",
+    "retail-model"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {
+    "recordSourceField": {
+      "type": "STRING",
+      "value": "x_record_source"
+    }
+  },
+  "validationAcknowledgements": [],
+  "dvSource": null
+}

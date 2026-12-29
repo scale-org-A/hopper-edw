@@ -1,0 +1,259 @@
+= Dimensional modeler overview
+:toc: macro
+:toclevels: 3
+
+toc::[]
+
+The dimensional modeler adds Kimball star/snowflake modeling to Data Hopper EDW. Models are saved as `.hdm` files and drive native Hop warehouse transforms for dimension and fact loads.
+
+== Why a separate modeler
+
+Data Vault and Kimball semantics differ enough that they use separate model files:
+
+* `.hdv` — hubs, links, satellites, hashing, insert-only history
+* `.hdm` — dimensions, facts, bridges, grains, measures, SCD policies
+
+The plugins share infrastructure (graph shell, ELK layout, orchestrator, workflow action pattern) but keep domain metadata separate.
+
+== Dimensional model (`.hdm`)
+
+A dimensional model contains:
+
+* **Configuration** — target database, default standard column names (`dim_key`, `date_from`, `date_to`, …), pipeline naming, optional **Generate primary keys** / **Generate foreign keys** for CREATE TABLE DDL
+* **Per-dimension surrogate keys** — optional override of strategy (none, auto-increment, source field such as a DV hash key) and column name; fact foreign key columns remain per join
+* **Tables** — dimensions, facts, junk dimensions, bridges, factless facts, snapshot facts, aggregates
+* **Conformed dimension registry** — logical name → physical dimension table
+* **Notes** — canvas documentation only
+* **Logical contracts** — source type **None (logical)** lets you sketch stars and field lists before staging SQL exists. Canvas cards show a **Logical** badge. **Check model** warns; **Dimensional Update** skips those tables until a load source is set.
+* **Field documentation** — **Edit field...** on attributes, natural keys, measures, and degenerates stores a description plus Markdown **notes** and **requirements** (the old Excel mapping comments). Project documentation renders that Markdown.
+* **Bus matrix** — facts carry Business / process level 1–3 from a **Business process catalog**. Open the crosstab from the resource definition group, EDW Journey, or **Tools → View bus matrix…**. See link:bus-matrix.adoc[Kimball bus matrix].
+* **Fact presentation** — bind a link:semantic-layer.adoc[semantic layer] (`.hsl`) to this model and **Create presentation...**, or right-click a fact → **Create presentation…**. Pick groups, axes, and measures, then generate a Hopper crosstab against the target warehouse. See link:help/fact-crosstab-editor.adoc[crosstab editor].
+
+Optional DDL constraints (both off by default):
+
+* **Generate primary keys** — dimension and junk surrogate keys, and bridge composite keys, as `PRIMARY KEY` on CREATE TABLE. Fact tables do not receive a primary key in this release.
+* **Generate foreign keys** — fact/bridge roles and dimension outriggers emit `FOREIGN KEY` clauses when the target engine supports them (not SingleStore). Parent dimensions receive a primary key when FK generation is enabled so references are valid. CREATE only; no ALTER retrofit.
+* **Lookup indexes** — update DDL also creates a non-unique index on the columns the load looks up: dimension natural keys (plus `date_from` on a versioned dimension), the surrogate key when it is not already the primary key, junk hash or key fields, bridge foreign keys, and accumulating-snapshot grain keys. A calendar dimension such as `d_date` is indexed on `date_key`. Run **Update target database structure** again to add these indexes on tables that already exist. Snowflake is skipped. Insert-only fact foreign keys are not indexed.
+
+
+Open a `.hdm` file in Hop GUI for the visual editor (same interaction model as the Data Vault canvas).
+
+The retail example `retail-f-order-lines.hdm` shows a transaction fact with conformed dimension aliases and multiple date roles on one canvas:
+
+image::images/dimensional-model-f-order-lines.png[Dimensional model — f_order_lines fact with conformed dimensions and date roles,align="center"]
+
+=== Table types
+
+[cols="1,3", options="header"]
+|===
+|Type |Kimball role
+
+|Dimension (`DmDimension`)
+|SCD1, SCD2, or SCD3/hybrid dimension loads
+
+|Fact (`DmFact`)
+|Transaction fact with dimension roles and measures
+
+|Junk dimension (`DmJunkDimension`)
+|Low-cardinality flag combinations via Combination Lookup
+
+|Bridge (`DmBridge`)
+|Many-to-many resolution between two or more dimensions
+
+|Factless fact (`DmFactlessFact`)
+|Coverage/attendance pattern — dimension FKs only
+
+|Periodic snapshot (`DmPeriodicSnapshotFact`)
+|Grain includes snapshot period
+
+|Accumulating snapshot (`DmAccumulatingSnapshotFact`)
+|Milestone grain with row updates across a lifecycle
+
+|Aggregate fact (`DmAggregateFact`)
+|Pre-computed rollup from a base fact
+|===
+
+=== Staging sources
+
+Each dimension or fact has a **Source** tab that defines how staging rows are obtained for generated load pipelines. Supported source types:
+
+* **Database / SQL** — SQL executed by a generated `TableInput` (the traditional path)
+* **Pipeline** — a Hop `.hpl` whose output is injected via MetaInject
+* **Record definition** — a data catalog record definition
+* **Date generator** — built-in calendar generation (dimensions; see below)
+
+Model validation requires a complete source configuration for the selected type before running **Dimensional Update**.
+
+On the **Source** tab, **Source load strategy** chooses how much of that source each load reads. It is separate from the dimension attribute load strategy (Type 1 overwrite or skip unchanged). Retail `f_orders` is incremental: the source SQL keeps rows with `so.x_load_ts > {DmLoadFrom}`, and each later load stays about the same length.
+
+image::images/dimensional-model-source-load-strategy.png[Source load strategy for f_orders. The Source tab shows the incremental SQL, the strategy dialog is set to Incremental with baseline source_load_ts and JDBC parameters, and the load durations for f_orders stay level across runs.,align="center"]
+
+[cols="1,3", options="header"]
+|===
+|Strategy |What runs
+
+|Initial / Reload
+|Default. Every run reads the full source. Facts stay insert-only. The load does not truncate the target.
+
+|Incremental
+|Reads rows after a baseline. An empty or missing target is an initial load. Later runs append the delta.
+
+|Initial / Load
+|Reserved. Not executed yet. Intended for a current picture such as `f_pit_inventory`.
+
+|Incremental with late arriving
+|Reserved. Not executed yet. Intended to delete and reload the last N days, weeks, or months. Not for a Type 2 dimension.
+|===
+
+**Edit...** on the Source tab opens the strategy dialog. Retail `f_orders` uses Incremental, baseline column `source_load_ts`, and JDBC parameters.
+
+image::images/dimensional-model-source-load-strategy-dialog.png[Source load strategy dialog for an incremental fact. Strategy is Incremental, the baseline is the target column source_load_ts, the sentinel is 1900-01-01 00:00:00.000, and values are passed as JDBC parameters.,align="center"]
+
+The baseline is `MAX` of a column on the target table (retail `f_orders` uses `source_load_ts`), or a fixed sentinel. A target that already has rows but an empty baseline column fails the load. Truncate or drop that table, run once so the column is filled, then run again.
+
+**Pass values as** offers two syntaxes, or both:
+
+* **Hop variables** — `'${DM_LOAD_FROM}'`, `'${DM_LOAD_MODE}'`, and `'${DM_LOAD_TO}'` are replaced in that table's SQL and passed to a source pipeline. `DM_LOAD_FROM` is text, so a comparison casts it.
+* **JDBC parameters** — `{DmLoadFrom}` on a generated Table Input is bound as a timestamp. `{DmLoadMode}` and `{DmLoadTo}` are the other fields. A one-row generator feeds the Table Input. This form is what retail `f_orders` uses: `WHERE so.x_load_ts > {DmLoadFrom}`.
+
+A source pipeline always receives the Hop variables. JDBC parameters apply to Database / SQL sources.
+
+[[date-dimension]]
+==== Date dimension (`dim_date`)
+
+For the standard calendar dimension:
+
+* Canvas action **Add date dimension** creates `dim_date` / `d_date` with source type **Date generator**, default calendar fields, TYPE1 attributes, and load strategy **Type 1 — skip unchanged**.
+* On the **Source** tab, **Date generator** embeds the link:date-dimension-generator.adoc[Date Dimension Generator] in the generated Dimensional Update pipeline: start/end dates, optional reference date, fiscal day/week/month offsets, and a field table. No external `.hpl` is required for the standard calendar.
+* Use **Load defaults**, **Add relative fields**, **Add fiscal fields**, and **Add load timestamp** to manage the output field pack; **Preview data** generates sample rows with the same logic as the transform.
+* Type 1 loads need the model load timestamp column (for example `x_load_ts`) on the source stream. The date generator adds that field automatically as a `Timestamp` with mask `@now` when it is not already in the field table.
+* **Type 1 — skip unchanged** compares the generator with the rows already in the dimension and sends only new and changed rows to Insert/Update. The load timestamp is not part of that comparison, so an unchanged row keeps the timestamp already stored. Relative attributes such as `month_rel` are compared, so those rows still update when they move. Choose **Type 1 — overwrite** on the General tab to write every source row. Rows that leave the generator range are left in the table.
+* Advanced customizations (holidays, bespoke SQL) can still use **Pipeline** or **SQL** sources.
+
+The generator's **Load defaults** field pack matches the modeler template (`date_key`, `full_date`, `day_of_week`, and related columns). Optional relative and fiscal field packs support dynamic reporting filters (`month_rel = 0`, YTD) and fiscal calendars.
+
+image::images/dimensional-model-date-dimension.png[Dimensional model — date dimension Source tab with Date generator,align="center"]
+
+== Workflow integration
+
+Production loads and DV-to-dimensional publish use workflow actions documented in link:dimensional-update-action.adoc[Dimensional Update and Publish actions].
+
+== GUI workflows
+
+=== Canvas context menu
+
+Left-click the dimensional canvas background to:
+
+* **Import database tables** — scaffold draft tables from an existing database schema
+* **Add date dimension** — standard calendar `dim_date` with **Date generator** source (see <<date-dimension>>)
+* Add dimension, fact, junk dimension, bridge, factless fact, or note
+
+Left-click a table for **Preview masked rows**. That runs the modeled columns through the Safe masking policy. **Preview target table** still reads the warehouse directly.
+
+=== Data Vault canvas
+
+From a `.hdv` model, use **Publish draft dimensional model** to create a draft `.hdm` via the same publish adapter as the workflow action.
+
+== Pipeline generation strategy
+
+Generators are thin builders over native Hop warehouse transforms:
+
+[cols="2,2,3", options="header"]
+|===
+|Kimball pattern |Hop transform |Notes
+
+|SCD Type 1 (all attributes Type 1) |Insert/Update |**Type 1 — overwrite**. Every source row is written on the natural key
+
+|SCD Type 1, skip unchanged |Merge rows (diff), then Insert/Update |**Type 1 — skip unchanged**. Identical rows are not written. **Add date dimension** uses this mode
+
+|SCD Type 2 (all attributes Type 2) |MergeRows chain (satellite pattern) |Ported from `DvSatellite` load-end-date chain
+
+|Hybrid / Type 3 (mixed attribute policies) |Dimension Lookup (`update=true`) |Per-attribute update types; optional source→target rename; `is_current` via Last Version
+
+|Junk dimension |Combination Lookup |Key field combinations → surrogate key
+
+|Fact FK resolution |Dimension Lookup (`update=false`) |One lookup per dimension role. **Copies** on the join (empty = 1; variable expressions allowed) is the lookup transform's copies. Date-key joins use the same value on the generated date-key transforms.
+
+|Bridge / factless / snapshots |Mix of above + TableOutput/InsertUpdate |Catalog-specific builders
+|===
+
+== Database import heuristics
+
+**Import database tables** infers table type from naming:
+
+* `d_*`, `dim_*` → dimension
+* `f_*`, `fact_*` → fact
+* `bridge_*` → bridge
+* `factless_*`, `f_factless_*` → factless fact
+
+Column heuristics:
+
+* Skip standard warehouse columns (`dim_key`, `version`, `date_from`, …)
+* `*_id` / `*_code` → natural key candidate on dimensions
+* Integer `*_key` columns → dimension roles on facts/bridges/factless facts
+* Numeric columns → measures on facts
+
+Imported tables are **draft** metadata — review grains, roles, and source SQL before production loads.
+
+== Test fixtures
+
+[cols="2,3", options="header"]
+|===
+|Fixture |Purpose
+
+|`integration-tests/tests/basic/basic-star.hdm`
+|Minimal customer/product/sales star (SCD1 dims + transaction fact)
+
+|`integration-tests/tests/basic/extended-catalog.hdm`
+|Full Phase C catalog: SCD3, junk, bridge, factless, snapshots, aggregate
+
+|`integration-tests/tests/basic/vault1.hdv` + publish
+|DV → draft dimensional publish golden path
+|===
+
+Unit tests: `DmBasicStarPipelineTest`, `DmCatalogPipelineTest`, `DvToDimensionalPublishTest`, `DmDatabaseTableImportTest`, `DmGoldenFixtureTest`.
+
+[[dimensional-model-service]]
+== Dimensional model service
+
+A **Dimensional model service** publishes one `.hdm` as a JDBC schema on the same Hop Server virtual database as a Source model service. DBeaver, Oracle Analytics, and MicroStrategy keep the thin driver `jdbc:hop-hsm:` and the URL `jdbc:hop-hsm://user:pass@host:port/<service name>`. The service name is the schema. The `.hdm` path stays on the server.
+
+A Hop database connection of type Apache Hop Source Model with authentication **Embedded** uses the same schemas in-process: `jdbc:hop-hsm:embedded` or `jdbc:hop-hsm:service=<service name>`. Masking and the audit table apply there too. The embedded principal is the operating-system user name, which is what **Allowed users** is matched against.
+
+One connection lists every enabled service as a schema. A qualified name such as `f_orders.d_customer` runs on that service, including when the connection default is another source or dimensional service. The database explorer preview uses that form (`SELECT * FROM f_orders.d_customer`). A bare table name stays on the connection's default schema.
+
+Create it under **Metadata → Servers and Web Services → Dimensional model service**:
+
+* **Dimensional model file** — server-side `.hdm` (variables such as `'${PROJECT_HOME}'` are allowed)
+* **Default / max row limit** and **query timeout**
+* **Allowed users** — one Hop Server user per line. Empty allows every user who can already run on the server
+* **Masking policy** — **Safe** (default) or **Display**
+* **Audit queries** — one row per attempt in `edw_dimensional_query_audit`. **Create audit table** builds that table on the chosen connection. When auditing is on and the insert fails, the client receives no rows
+
+image::images/dimensional-model-service-editor.png[Dimensional model service f_orders. The model file is retail-f-orders.hdm, the masking policy is Display, and query audit is written to edw_dimensional_query_audit on connection OPS.,align="center"]
+
+Each dimension, junk dimension, fact, factless fact, bridge, and conformed dimension alias is a table. Columns are the modeled ones: surrogate key, natural keys, attributes, a Type 3 previous column, `date_from` and `date_to` on a versioned dimension, measures, degenerate dimensions, and fact foreign keys. `SELECT *` expands to that list. Two roles against one date dimension are two foreign keys to the same primary key, which `getImportedKeys` returns.
+
+On a dimension attribute, natural key, measure, or degenerate dimension, **Masking pattern** names a Hop masking pattern. The warehouse runs the statement. Mask fields then rewrites the flagged cells before they leave Hop Server. The Type 3 previous column uses the attribute's pattern. Surrogate keys and fact foreign keys are not masked.
+
+In the retail example, `d_customer` names patterns on email, phone, and address. From the `crm-embedded` connection, `SELECT * FROM f_orders.d_customer LIMIT 5000` still runs on the `f_orders` service. Those three columns come back as tokens. City and the other attributes stay as stored.
+
+image::images/dimensional-model-service-masked-d-customer-query.png[Retail d_customer attributes with masking patterns email, phone, and address, and the database explorer result of SELECT * FROM f_orders.d_customer. Email, phone, and address are tokens. City and the other attributes are unchanged.,align="center"]
+
+| Policy | What the client can do |
+|---|---|
+| Safe | A masked column may appear only as a bare select item. `WHERE`, `JOIN`, `GROUP BY`, `ORDER BY`, `DISTINCT`, and expressions on that column are rejected. Counts and sums of unmasked measures still run on the warehouse. |
+| Display | The statement is pushed down, including predicates on masked columns. Result cells are still masked. |
+
+The canvas shows `masked` on a table that has at least one pattern. **Preview masked rows** on the table runs `SELECT *` through the Safe policy and opens the rows a JDBC client would receive.
+
+The audit row stores the principal, the time, the service, the SQL, the status (`OK`, `REJECTED`, or `ERROR`), the row count, and the duration. String and numeric literals in the logged SQL are replaced with `?` unless **Store query text verbatim** is checked. Parameter values are not stored.
+
+Non-production tools use only the Hop Server login. The warehouse password stays on the server, and non-production databases stay empty of production rows.
+
+== Related documents
+
+* link:dimensional-update-action.adoc[Dimensional Update and Publish actions]
+* link:getting-started-edw.adoc#after-first-load[Getting started — after the first load]
+* link:getting-started-retail.adoc[Getting started — retail example]
+* link:datavault-plugin.adoc[Data Vault plugin overview]

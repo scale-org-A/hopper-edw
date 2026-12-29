@@ -1,0 +1,9 @@
+= Workflow AI advisor
+:toc: macro
+:toclevels: 3
+
+toc::[]
+
+Related guide: link:../ai-advisory.md[ai-advisory.md].
+
+Workflow AI Help is provided by Apache Hop 2.20 (toolbar on the workflow canvas). See Hop's AI Assistant documentation. EDW-specific advisors are documented in link:../ai-advisory.md[AI advisory].

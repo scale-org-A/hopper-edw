@@ -1,0 +1,70 @@
+# Copyright 2026 i-Bridge bv
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Hop marketplace repository definition for hopper-edw (Data Hopper EDW, Hop 2.20+).
+#
+# Import this file so the plugin shows on the Marketplace Plugins tab:
+#
+#   ./hop marketplace repo import \
+#     https://raw.githubusercontent.com/ProjectDataHopper/hopper-edw/refs/heads/main/hop-marketplace-repo.yaml
+#
+#   ./hop marketplace query | grep -i hopper
+#   ./hop marketplace install hopper-edw
+#
+# catalogUrl is that list. A live Nexus zip search would surface every SNAPSHOT
+# build instead of release 1.1.0. browse must stay true or Hop skips the catalog.
+#
+# hop marketplace apply reads this same file as an install spec. That installs
+# the plugin and does not register the repository, so the Plugins tab stays empty.
+# Apply uses repositories: below. repo import uses url and catalogUrl.
+# Restart Hop after install so the plugin registry reloads.
+#
+# Cutover: 0.9.0 and earlier were published as org.apache.hop:hop-datavault
+# and unpacked to plugins/misc/datavault. Remove that folder before installing hopper-edw.
+#
+schemaVersion: "1.0"
+kind: hop-marketplace-repository
+
+id: data-hopper-community
+name: Data Hopper Community Plugins
+url: https://repository.data-hopper.com/repository/hop-community-plugins/
+# Used when this file is applied as a Hop install spec. repo import reads url above.
+repositories:
+  - id: data-hopper-community
+    url: https://repository.data-hopper.com/repository/hop-community-plugins/
+primary: false
+enabled: true
+browse: true
+catalogUrl: https://raw.githubusercontent.com/ProjectDataHopper/hopper-edw/refs/heads/main/hop-marketplace-catalog.yaml
+includeSnapshots: true
+groupIdFilter: org.hopper
+homepage: https://github.com/ProjectDataHopper/hopper-edw
+description: >
+  Community Maven repository with Project Data Hopper plugins for Apache Hop,
+  including Data Hopper EDW (source models, Data Vault 2.0, Business Vault,
+  dimensional models, quality, and lineage).
+
+# Same release as the catalog. Import stores this metadata with the repository.
+plugins:
+  - groupId: org.hopper
+    artifactId: hopper-edw
+    version: 1.1.0
+    minHopVersion: "2.20.0"
+    name: Data Hopper EDW
+    category: Community
+    description: >
+      Apache Hop plugins to build an Enterprise Data Warehouse: source models,
+      Data Catalog, Data Vault 2.0, Business Vault, dimensional models, quality,
+      and lineage.
+    installPath: plugins/misc/hopper-edw

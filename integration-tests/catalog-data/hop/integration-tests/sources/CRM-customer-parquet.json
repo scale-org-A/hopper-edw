@@ -1,0 +1,98 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "CRM-customer-parquet",
+  "type": "DV_SOURCE",
+  "description": "Customer Parquet source for parquet-basic integration tests",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "vault1-parquet",
+    "modelFilename": "/integration-tests/tests//parquet-basic/vault1-parquet.hdv",
+    "modelElementName": "CRM-customer-parquet",
+    "hopProject": "parquet-basic",
+    "createdAt": 1782200000000,
+    "updatedAt": 1782200000000,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": null,
+  "physicalFile": {
+    "folder": "${PROJECT_HOME}/files/parquet-basic",
+    "includeFileMask": "customer_load1\\.parquet",
+    "excludeFileMask": "",
+    "includeSubfolders": false,
+    "required": true
+  },
+  "tags": [
+    "DV Source",
+    "FULL_SNAPSHOT",
+    "PARQUET"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "dvSource": {
+    "sourceType": "PARQUET",
+    "sourceIndicator": "",
+    "sourceIndicatorField": "record_source",
+    "group": null,
+    "deliveryType": "FULL_SNAPSHOT",
+    "fields": [
+      {
+        "name": "customer_id",
+        "description": "",
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5
+      },
+      {
+        "name": "name",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "email",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "address",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "city",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "load_date",
+        "description": "",
+        "sourceDataType": "Date",
+        "length": "",
+        "precision": "",
+        "hopType": 3
+      },
+      {
+        "name": "record_source",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2
+      }
+    ]
+  }
+}

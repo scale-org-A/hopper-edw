@@ -1,0 +1,123 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "CRM-customer-csv",
+  "type": "DV_SOURCE",
+  "description": "Customer CSV source for csv-basic integration tests",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "vault1-csv",
+    "modelFilename": "/integration-tests/tests//csv-basic/vault1-csv.hdv",
+    "modelElementName": "CRM-customer-csv",
+    "hopProject": "csv-basic",
+    "createdAt": 1782200000000,
+    "updatedAt": 1782200000000,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": null,
+  "physicalFile": {
+    "folder": "${PROJECT_HOME}/files/csv-basic",
+    "includeFileMask": "customer_load1\\.csv",
+    "excludeFileMask": ".*\\.txt",
+    "includeSubfolders": false,
+    "required": true
+  },
+  "tags": [
+    "DV Source",
+    "FULL_SNAPSHOT",
+    "CSV"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "dvSource": {
+    "sourceType": "CSV",
+    "sourceIndicator": "",
+    "sourceIndicatorField": "record_source",
+    "group": null,
+    "deliveryType": "FULL_SNAPSHOT",
+    "fields": [
+      {
+        "name": "customer_id",
+        "description": null,
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": null
+      },
+      {
+        "name": "name",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "email",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "address",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "city",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "50",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      },
+      {
+        "name": "load_date",
+        "description": null,
+        "sourceDataType": "Timestamp",
+        "length": "",
+        "precision": "",
+        "hopType": 9,
+        "inputOptions": {
+          "csv": {
+            "format": "yyyy-MM-dd",
+            "decimalSymbol": "",
+            "groupingSymbol": "",
+            "currencySymbol": null
+          }
+        }
+      },
+      {
+        "name": "record_source",
+        "description": null,
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": null
+      }
+    ],
+    "csvFormat": {
+      "delimiter": ",",
+      "enclosure": "\"",
+      "escapeCharacter": "",
+      "encoding": "",
+      "headerPresent": true,
+      "headerLines": 1,
+      "fileFormat": "CSV",
+      "inputTransform": "TEXT_FILE_INPUT",
+      "singleFilename": ""
+    }
+  }
+}

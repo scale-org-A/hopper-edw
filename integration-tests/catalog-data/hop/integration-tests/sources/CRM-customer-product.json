@@ -1,0 +1,78 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "CRM-customer-product",
+  "type": "DV_SOURCE",
+  "description": "Customer-product relationship source for link satellite test case",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": "link-satellite",
+    "modelFilename": "/integration-tests/tests//link-satellite/link-satellite.hdv",
+    "modelElementName": "CRM-customer-product",
+    "hopProject": "link-satellite",
+    "createdAt": 1782129151492,
+    "updatedAt": 1782153225404,
+    "updatedBy": null,
+    "lastWorkflow": "update link-satellite.hdv",
+    "lastPipeline": null
+  },
+  "physicalTable": {
+    "databaseMetaName": "CRM",
+    "schemaName": "",
+    "tableName": "customer_product"
+  },
+  "tags": [
+    "DV Source",
+    "FULL_SNAPSHOT"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "dvSource": {
+    "sourceType": "DATABASE",
+    "sourceIndicator": "CRM",
+    "sourceIndicatorField": "record_source",
+    "group": "",
+    "deliveryType": "FULL_SNAPSHOT",
+    "fields": [
+      {
+        "name": "customer_id",
+        "description": "Customer business key",
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5
+      },
+      {
+        "name": "product_id",
+        "description": "Product business key",
+        "sourceDataType": "String",
+        "length": "7",
+        "precision": "",
+        "hopType": 2
+      },
+      {
+        "name": "quantity",
+        "description": "Quantity purchased",
+        "sourceDataType": "Integer",
+        "length": "9",
+        "precision": "0",
+        "hopType": 5
+      },
+      {
+        "name": "discount_pct",
+        "description": "Discount percentage",
+        "sourceDataType": "Number",
+        "length": "5",
+        "precision": "2",
+        "hopType": 1
+      },
+      {
+        "name": "record_source",
+        "description": "Record source indicator",
+        "sourceDataType": "String",
+        "length": "20",
+        "precision": "",
+        "hopType": 2
+      }
+    ]
+  }
+}

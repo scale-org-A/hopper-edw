@@ -1,0 +1,100 @@
+{
+  "namespace": "hop/integration-tests/sources",
+  "name": "syn-product",
+  "type": "DV_SOURCE",
+  "description": "CSV record definition imported from syn-product.csv",
+  "origin": {
+    "modelType": "DATA_VAULT_SOURCE",
+    "modelName": null,
+    "modelFilename": null,
+    "modelElementName": "syn-product",
+    "hopProject": null,
+    "createdAt": null,
+    "updatedAt": 1782242591992,
+    "updatedBy": null,
+    "lastWorkflow": null,
+    "lastPipeline": null
+  },
+  "physicalTable": null,
+  "physicalFile": {
+    "folder": "/home/matt/git/mattcasters/hop-data-vault/project/files/large",
+    "includeFileMask": "syn-product\\.csv",
+    "excludeFileMask": "",
+    "includeSubfolders": false,
+    "required": true
+  },
+  "tags": [
+    "DV Source",
+    "CHANGES_ONLY"
+  ],
+  "glossaryTerms": [],
+  "customProperties": {},
+  "dvSource": {
+    "sourceType": "CSV",
+    "sourceIndicator": "LARGE",
+    "sourceIndicatorField": null,
+    "group": "",
+    "deliveryType": "CHANGES_ONLY",
+    "fields": [
+      {
+        "name": "product_id",
+        "description": "",
+        "sourceDataType": "Integer",
+        "length": "15",
+        "precision": "0",
+        "hopType": 5,
+        "inputOptions": {
+          "csv": {
+            "format": "#",
+            "decimalSymbol": ".",
+            "groupingSymbol": ",",
+            "currencySymbol": null
+          }
+        }
+      },
+      {
+        "name": "product_code",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "8",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": {
+          "csv": {
+            "format": "",
+            "decimalSymbol": ".",
+            "groupingSymbol": ",",
+            "currencySymbol": null
+          }
+        }
+      },
+      {
+        "name": "product_name",
+        "description": "",
+        "sourceDataType": "String",
+        "length": "12",
+        "precision": "",
+        "hopType": 2,
+        "inputOptions": {
+          "csv": {
+            "format": "",
+            "decimalSymbol": ".",
+            "groupingSymbol": ",",
+            "currencySymbol": null
+          }
+        }
+      }
+    ],
+    "csvFormat": {
+      "delimiter": ",",
+      "enclosure": "",
+      "escapeCharacter": null,
+      "encoding": "US-ASCII",
+      "headerPresent": true,
+      "headerLines": 1,
+      "fileFormat": "CSV",
+      "inputTransform": "TEXT_FILE_INPUT",
+      "singleFilename": null
+    }
+  }
+}

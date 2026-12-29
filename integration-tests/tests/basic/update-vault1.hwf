@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>update-vault1</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <description/>
+  <extended_description/>
+  <created_user>-</created_user>
+  <modified_user>-</modified_user>
+  <created_date>2026/06/06 17:01:52.215</created_date>
+  <modified_date>2026/06/06 17:01:52.215</modified_date>
+  <workflow_version/>
+  <parameters>
+    <parameter>
+      <name>DV_INITIAL_LOAD_DATE</name>
+      <description>Fixed load date for initial Data Vault Update actions</description>
+      <default_value>2024/01/01 00:00:00.000</default_value>
+    </parameter>
+    <parameter>
+      <name>OUTPUT_COPIES</name>
+      <description>Valid in the current workflow</description>
+      <default_value>1</default_value>
+    </parameter>
+    <parameter>
+      <name>PIPELINE_COPIES</name>
+      <description>Valid in the current workflow</description>
+      <default_value>3</default_value>
+    </parameter>
+    <parameter>
+      <name>METRICS_FOLDER</name>
+      <description>Valid in the current workflow</description>
+      <default_value>${PROJECT_HOME}/metrics</default_value>
+    </parameter>
+    <parameter>
+      <name>DV_UPDATE_LOAD_DATE</name>
+      <description>Fixed load date for incremental Data Vault Update actions</description>
+      <default_value>2024/02/01 00:00:00.000</default_value>
+    </parameter>
+  </parameters>
+  <actions>
+    <action>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <intervalSeconds>0</intervalSeconds>
+      <intervalMinutes>60</intervalMinutes>
+      <DayOfMonth>1</DayOfMonth>
+      <weekDay>1</weekDay>
+      <minutes>0</minutes>
+      <hour>12</hour>
+      <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+      <name>Start</name>
+      <description/>
+      <type>SPECIAL</type>
+      <attributes/>
+      <xloc>64</xloc>
+      <yloc>64</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <dataVaultModelFile>${PROJECT_HOME}/tests/basic/vault1.hdv</dataVaultModelFile>
+      <pipelineRunConfiguration>local</pipelineRunConfiguration>
+      <logModelCheckFailures>Y</logModelCheckFailures>
+      <abortOnModelCheckFailures>Y</abortOnModelCheckFailures>
+      <detailedDataTypeChecking>Y</detailedDataTypeChecking>
+      <parallelPipelineCopies>${PIPELINE_COPIES}</parallelPipelineCopies>
+      <pipelineStagingFolder/>
+      <metricsOutputFolder>${METRICS_FOLDER}</metricsOutputFolder>
+      <publishToCatalog>N</publishToCatalog>
+      <dataCatalogConnection>vault-catalog</dataCatalogConnection>
+      <updateTargetDatabaseStructure>Y</updateTargetDatabaseStructure>
+      <ddlSqlFilename>${java.io.tmpdir}/ddl.sql</ddlSqlFilename>
+      <failIfDdlNeeded>N</failIfDdlNeeded>
+      <loadDate>${DV_INITIAL_LOAD_DATE}</loadDate>
+      <recordSourceGroup/>
+      <ensureSpecialRecords>Y</ensureSpecialRecords>
+      <doNotUpdateTargetDatabase>N</doNotUpdateTargetDatabase>
+      <name>update vault1.hdv</name>
+      <description/>
+      <type>DATA_VAULT_UPDATE</type>
+      <attributes/>
+      <xloc>656</xloc>
+      <yloc>64</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/tests/basic/load1.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>Y</wait_until_finished>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>load1.hpl</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>448</xloc>
+      <yloc>64</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <sql>DROP VIEW IF EXISTS sat_customer_hb_v;
+DROP VIEW IF EXISTS sat_customer_hb_jinja;
+DROP VIEW IF EXISTS satb_customer_hb;
+DROP TABLE IF EXISTS hub_customer;
+DROP TABLE IF EXISTS sat_customer;
+DROP TABLE IF EXISTS hub_product;
+DROP TABLE IF EXISTS sat_product;
+DROP TABLE IF EXISTS hub_order;
+DROP TABLE IF EXISTS sat_order;
+DROP TABLE IF EXISTS lnk_customer_order;
+DROP TABLE IF EXISTS lnk_product_order;
+DROP TABLE IF EXISTS sat_customer_hb;
+DROP TABLE IF EXISTS pit_customer;
+
+
+
+</sql>
+      <connection>Vault</connection>
+      <useVariableSubstitution>N</useVariableSubstitution>
+      <sqlfromfile>N</sqlfromfile>
+      <sqlfilename/>
+      <sqlfilename_encoding/>
+      <sendOneStatement>N</sendOneStatement>
+      <name>Drop Vault tables</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <xloc>240</xloc>
+      <yloc>64</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <test_names>
+        <test_name>
+          <name>validate-hub-customer UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-customer UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-hub-product UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-product UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-hub-order UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-order UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-lnk-customer-order UNIT</name>
+        </test_name>
+      </test_names>
+      <name>Test after initial load</name>
+      <description/>
+      <type>RunPipelineTests</type>
+      <attributes/>
+      <xloc>864</xloc>
+      <yloc>64</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/tests/basic/load2.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>Y</wait_until_finished>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>load2.hpl</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>448</xloc>
+      <yloc>160</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <dataVaultModelFile>${PROJECT_HOME}/tests/basic/vault1.hdv</dataVaultModelFile>
+      <pipelineRunConfiguration>local</pipelineRunConfiguration>
+      <logModelCheckFailures>N</logModelCheckFailures>
+      <abortOnModelCheckFailures>N</abortOnModelCheckFailures>
+      <detailedDataTypeChecking>N</detailedDataTypeChecking>
+      <parallelPipelineCopies>${PIPELINE_COPIES}</parallelPipelineCopies>
+      <pipelineStagingFolder/>
+      <metricsOutputFolder>${METRICS_FOLDER}</metricsOutputFolder>
+      <publishToCatalog>N</publishToCatalog>
+      <updateTargetDatabaseStructure>N</updateTargetDatabaseStructure>
+      <ddlSqlFilename/>
+      <failIfDdlNeeded>N</failIfDdlNeeded>
+      <loadDate>${DV_UPDATE_LOAD_DATE}</loadDate>
+      <recordSourceGroup/>
+      <ensureSpecialRecords>N</ensureSpecialRecords>
+      <doNotUpdateTargetDatabase>N</doNotUpdateTargetDatabase>
+      <name>update vault1.hdv </name>
+      <description/>
+      <type>DATA_VAULT_UPDATE</type>
+      <attributes/>
+      <xloc>656</xloc>
+      <yloc>160</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <test_names>
+        <test_name>
+          <name>validate-hub-customer-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-customer-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-hub-product-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-product-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-hub-order-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-order-2 UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-lnk-customer-order-2 UNIT</name>
+        </test_name>
+      </test_names>
+      <name>Test after updates</name>
+      <description/>
+      <type>RunPipelineTests</type>
+      <attributes/>
+      <xloc>864</xloc>
+      <yloc>160</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <businessVaultModelFile>${PROJECT_HOME}/tests/basic/vault1.hbv</businessVaultModelFile>
+      <pipelineRunConfiguration>local</pipelineRunConfiguration>
+      <logModelCheckFailures>Y</logModelCheckFailures>
+      <abortOnModelCheckFailures>Y</abortOnModelCheckFailures>
+      <parallelPipelineCopies>1</parallelPipelineCopies>
+      <pipelineStagingFolder/>
+      <metricsOutputFolder/>
+      <publishToCatalog>Y</publishToCatalog>
+      <dataCatalogConnection>vault-catalog</dataCatalogConnection>
+      <selectedTableNames/>
+      <doNotUpdateTargetDatabase>N</doNotUpdateTargetDatabase>
+      <updateTargetDatabaseStructure>Y</updateTargetDatabaseStructure>
+      <ddlSqlFilename/>
+      <failIfDdlNeeded>N</failIfDdlNeeded>
+      <name>Business Vault Update</name>
+      <description/>
+      <type>BUSINESS_VAULT_UPDATE</type>
+      <attributes/>
+      <xloc>656</xloc>
+      <yloc>272</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <test_names>
+        <test_name>
+          <name>validate-sat-customer-hb UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-customer-hb-v UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-sat-customer-hb-jinja UNIT</name>
+        </test_name>
+        <test_name>
+          <name>validate-pit-customer UNIT</name>
+        </test_name>
+      </test_names>
+      <name>Run Pipeline Unit Tests</name>
+      <description/>
+      <type>RunPipelineTests</type>
+      <attributes/>
+      <xloc>864</xloc>
+      <yloc>272</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>update vault1.hdv</from>
+      <to>Test after initial load</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Test after initial load</from>
+      <to>load2.hpl</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>load2.hpl</from>
+      <to>update vault1.hdv </to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>update vault1.hdv </from>
+      <to>Test after updates</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Start</from>
+      <to>Drop Vault tables</to>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Drop Vault tables</from>
+      <to>load1.hpl</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>load1.hpl</from>
+      <to>update vault1.hdv</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Test after updates</from>
+      <to>Business Vault Update</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Business Vault Update</from>
+      <to>Run Pipeline Unit Tests</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+  </hops>
+  <notepads/>
+  <attributes>
+    <group>
+      <name>debug_plugin</name>
+    </group>
+  </attributes>
+</workflow>
